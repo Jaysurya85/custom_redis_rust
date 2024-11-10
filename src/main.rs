@@ -2,7 +2,7 @@
 use std::io::{Read, Write};
 use std::net::TcpListener;
 
-fn ping_output(input: &String) -> &str {
+fn _ping_output(input: &String) -> &str {
     let actual_input = &input[5..];
     if actual_input.len() == 0 {
         return "PONG";
@@ -23,8 +23,7 @@ fn main() {
                         let input: String =
                             String::from_utf8_lossy(&buffer[..bytes_read]).to_string();
                         if input.contains("PING") {
-                            let output = ping_output(&input);
-                            println!("+{}/r/n", output);
+                            socket.write_all(b"+PONG\r\n").unwrap();
                         }
                     }
                     Err(e) => println!("Error occured {:?}", e),

@@ -18,16 +18,20 @@ fn main() {
             Ok(mut socket) => {
                 println!("accepted new connection {:?}", socket);
                 let mut buffer = [0; 512];
-                match socket.read(&mut buffer) {
-                    Ok(bytes_read) => {
-                        let input: String =
-                            String::from_utf8_lossy(&buffer[..bytes_read]).to_string();
-                        for _ in 0..input.matches("PING").count() {
+                loop {
+                    match socket.read(&mut buffer) {
+                        Ok(bytes_read) => {
+                            let _input: String =
+                                String::from_utf8_lossy(&buffer[..bytes_read]).to_string();
+                            println!("input is {:?}", &buffer[..bytes_read]);
                             socket.write_all(b"+PONG\r\n").unwrap();
+                            // for _ in 0..input.matches("PING").count() {
+                            //     socket.write_all(b"+PONG\r\n").unwrap();
+                            // }
                         }
-                    }
-                    Err(e) => println!("Error occured {:?}", e),
-                };
+                        Err(e) => println!("Error occured {:?}", e),
+                    };
+                }
             }
             Err(e) => {
                 println!("error: {}", e);

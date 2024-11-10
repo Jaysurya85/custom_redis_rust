@@ -22,7 +22,7 @@ fn main() {
                     Ok(bytes_read) => {
                         let input: String =
                             String::from_utf8_lossy(&buffer[..bytes_read]).to_string();
-                        for _ in 0..(input.matches("PING").count() + 1) {
+                        for _ in 0..input.matches("PING").count() {
                             socket.write_all(b"+PONG\r\n").unwrap();
                         }
                     }

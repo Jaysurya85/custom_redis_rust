@@ -9,12 +9,9 @@ fn ping_response() -> String {
 }
 
 fn echo_response(string_input: &str) -> String {
-    let mut string_input_vec = string_input.split(" ");
-    if let Some(s) = string_input_vec.nth(1) {
-        resp_parser::convert_to_resp(s, resp_data::RespDataType::BulkString)
-    } else {
-        resp_parser::convert_to_resp("", resp_data::RespDataType::BulkString)
-    }
+    let string_input_vec: Vec<&str> = string_input.split(" ").collect();
+    let input = string_input_vec[1];
+    resp_parser::convert_to_resp(input, resp_data::RespDataType::BulkString)
 }
 
 #[tokio::main]
@@ -39,10 +36,12 @@ async fn main() {
                                 println!("input is {}", string_input);
                                 if string_input.contains("PING") {
                                     let response = ping_response();
+                                    println!("output is {}", response);
                                     socket.write_all(response.as_bytes()).await.unwrap();
                                 }
                                 if string_input.contains("ECHO") {
                                     let response = echo_response(&string_input);
+                                    println!("output is {}", response);
                                     socket.write_all(response.as_bytes()).await.unwrap();
                                 }
                             }

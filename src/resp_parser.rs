@@ -1,11 +1,10 @@
 use crate::resp_data::RespDataType;
 
 pub fn convert_to_string(resp_input: &str) -> String {
-    let split_resp_input: Vec<&str> = resp_input.split("\\r\\n").collect();
-    println!("split_resp_input_resp is {:?}", split_resp_input);
+    let split_resp_input: Vec<&str> = resp_input.split("\r\n").collect();
     let mut ind = 0;
     let mut string_input = String::new();
-    while ind < split_resp_input.len() {
+    while ind < split_resp_input.len() - 1 {
         if let Some(ch) = split_resp_input[ind].chars().nth(0) {
             let data_type: RespDataType = ch.into();
             string_input.push_str(match data_type {
@@ -29,7 +28,7 @@ pub fn convert_to_resp(string_response: &str, resp_data_type_to_convert: RespDat
             convert_string_to_simple_string(string_response, RespDataType::SimpleString.into())
         }
         RespDataType::BulkString => {
-            convert_string_to_bulk_string(string_response, RespDataType::SimpleString.into())
+            convert_string_to_bulk_string(string_response, RespDataType::BulkString.into())
         }
         _ => panic!("cannot convert to the resp data type"),
     }
@@ -39,9 +38,9 @@ fn convert_string_to_bulk_string(string_response: &str, resp_char: char) -> Stri
     let mut output_string = String::new();
     output_string.push(resp_char);
     output_string.push_str(&string_response.len().to_string());
-    output_string.push_str("\\r\\n");
+    output_string.push_str("\r\n");
     output_string.push_str(string_response);
-    output_string.push_str("\\r\\n");
+    output_string.push_str("\r\n");
     output_string.to_string()
 }
 
@@ -49,7 +48,7 @@ fn convert_string_to_simple_string(string_response: &str, resp_char: char) -> St
     let mut output_string = String::new();
     output_string.push(resp_char);
     output_string.push_str(string_response);
-    output_string.push_str("\\r\\n");
+    output_string.push_str("\r\n");
     output_string.to_string()
 }
 

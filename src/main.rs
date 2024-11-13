@@ -21,7 +21,7 @@ fn echo_response(string_input: &str) -> String {
 fn set_response(string_input: &str, map: &mut HashMap<String, String>) -> String {
     let string_input_vec: Vec<&str> = string_input.split(" ").collect();
     let key = string_input_vec[1];
-    let value = string_input_vec[1];
+    let value = string_input_vec[2];
     map.insert(key.to_string(), value.to_string());
     let output = "OK";
     resp_parser::convert_to_resp(output, resp_data::RespDataType::SimpleString)
@@ -31,7 +31,10 @@ fn get_response(string_input: &str, map: &HashMap<String, String>) -> String {
     let string_input_vec: Vec<&str> = string_input.split(" ").collect();
     let input = string_input_vec[1];
     match map.get(input) {
-        Some(output) => resp_parser::convert_to_resp(output, resp_data::RespDataType::BulkString),
+        Some(output) => {
+            println!("output is {}", output);
+            resp_parser::convert_to_resp(output, resp_data::RespDataType::BulkString)
+        }
         None => resp_parser::convert_to_resp("", resp_data::RespDataType::BulkString),
     }
 }

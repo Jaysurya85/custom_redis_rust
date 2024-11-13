@@ -37,9 +37,13 @@ pub fn convert_to_resp(string_response: &str, resp_data_type_to_convert: RespDat
 fn convert_string_to_bulk_string(string_response: &str, resp_char: char) -> String {
     let mut output_string = String::new();
     output_string.push(resp_char);
-    output_string.push_str(&string_response.len().to_string());
-    output_string.push_str("\r\n");
-    output_string.push_str(string_response);
+    if string_response.len() > 0 {
+        output_string.push_str(&string_response.len().to_string());
+        output_string.push_str("\r\n");
+        output_string.push_str(string_response);
+    } else {
+        output_string.push_str("-1");
+    }
     output_string.push_str("\r\n");
     output_string.to_string()
 }
